@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+/* ── neo-brutalist tokens ─────────────────────────────────────────
+   loud accents, near-black ink, thick borders, hard offset shadows.
+   dark applies via prefers-color-scheme when no explicit choice is
+   stored, and [data-theme] wins both ways.                        */
+
+:root {
+  --paper: #fbf3e4;
+  --card: #fffdf6;
+  --ink: #141414;
+  --coral: #f76f53;
+  --yellow: #ffd23f;
+  --lilac: #c9b8ff;
+  --mint: #7fe0b2;
+  --muted: rgba(20, 20, 20, 0.66);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #171613;
+    --card: #23211c;
+    --ink: #f1e9d6;
+    --muted: rgba(241, 233, 214, 0.66);
+  }
+}
+
+:root[data-theme="light"] {
+  --paper: #fbf3e4;
+  --card: #fffdf6;
+  --ink: #141414;
+  --muted: rgba(20, 20, 20, 0.66);
+}
+
+:root[data-theme="dark"] {
+  --paper: #171613;
+  --card: #23211c;
+  --ink: #f1e9d6;
+  --muted: rgba(241, 233, 214, 0.66);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-coral: var(--coral);
+  --color-yellow: var(--yellow);
+  --color-lilac: var(--lilac);
+  --color-mint: var(--mint);
+  --color-muted: var(--muted);
+  --font-sans: var(--font-bricolage);
+}
+
+/* hard offset shadows — never blurred */
+@utility shadow-hard-sm {
+  box-shadow: 3px 3px 0 0 var(--ink);
+}
+@utility shadow-hard {
+  box-shadow: 5px 5px 0 0 var(--ink);
+}
+@utility shadow-hard-lg {
+  box-shadow: 9px 9px 0 0 var(--ink);
+}
+@utility shadow-hard-coral {
+  box-shadow: 6px 6px 0 0 var(--coral);
+}
+@utility shadow-hard-yellow {
+  box-shadow: 6px 6px 0 0 var(--yellow);
+}
+@utility shadow-hard-lilac {
+  box-shadow: 6px 6px 0 0 var(--lilac);
+}
+@utility shadow-hard-mint {
+  box-shadow: 6px 6px 0 0 var(--mint);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 500;
+}
+
+::selection {
+  background: var(--yellow);
+  color: #141414;
+}
+
+:focus-visible {
+  outline: 3px solid var(--coral);
+  outline-offset: 2px;
+}
+
+/* show/hide helpers driven by the same theme resolution as the tokens */
+.dark-only {
+  display: none;
+}
+:root[data-theme="dark"] .dark-only {
+  display: inline-flex;
+}
+:root[data-theme="dark"] .light-only {
+  display: none;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .dark-only {
+    display: inline-flex;
+  }
+  :root:not([data-theme="light"]) .light-only {
+    display: none;
+  }
+}
+
+/* ── motion: snappy, load-time only, opt-out respected ──────────── */
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-enter {
+    animation: enter 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--enter-i, 0) * 90ms);
+  }
+  .animate-spin-slow {
+    animation: spin-slow 16s linear infinite;
+  }
+}
