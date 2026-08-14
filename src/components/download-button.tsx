@@ -1,6 +1,8 @@
 "use client";
 
 import type { MouseEvent, ReactNode } from "react";
+import { useDownloadCount } from "@/lib/download-count";
+import { formatCount } from "@/lib/format";
 import { DOWNLOAD_URL, LATEST_RELEASE_API } from "@/lib/links";
 
 function AppleMark() {
@@ -39,6 +41,8 @@ export function DownloadButton({
   className: string;
   children: ReactNode;
 }) {
+  const count = useDownloadCount();
+
   const handleClick = async (e: MouseEvent<HTMLAnchorElement>) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
@@ -59,6 +63,14 @@ export function DownloadButton({
     >
       <AppleMark />
       {children}
+      {count !== null && count > 0 && (
+        <span
+          title={`${count.toLocaleString("en-US")} downloads`}
+          className="rounded-md border-2 border-ink bg-[#fffdf6] px-2 py-0.5 font-mono text-xs font-bold text-[#141414]"
+        >
+          {formatCount(count)}
+        </span>
+      )}
     </a>
   );
 }

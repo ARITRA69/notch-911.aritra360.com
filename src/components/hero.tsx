@@ -2,7 +2,6 @@ import Image from "next/image";
 import type { CSSProperties } from "react";
 import { GITHUB_URL } from "@/lib/links";
 import { DownloadButton } from "./download-button";
-import { DownloadCount } from "./download-count";
 import { StarButton } from "./star-button";
 
 const stagger = (i: number) => ({ "--enter-i": i }) as CSSProperties;
@@ -113,7 +112,6 @@ export function Hero() {
               {b.label}
             </li>
           ))}
-          <DownloadCount />
         </ul>
       </div>
 

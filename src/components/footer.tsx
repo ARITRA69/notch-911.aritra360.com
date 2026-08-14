@@ -1,9 +1,10 @@
-import { GITHUB_URL, LICENSE_URL, RELEASES_URL } from "@/lib/links";
+import { COFFEE_URL, GITHUB_URL, LICENSE_URL, RELEASES_URL } from "@/lib/links";
 
 const links = [
   { href: GITHUB_URL, label: "github" },
   { href: RELEASES_URL, label: "releases" },
   { href: LICENSE_URL, label: "license" },
+  { href: COFFEE_URL, label: "buy me a coffee" },
 ];
 
 export function Footer() {

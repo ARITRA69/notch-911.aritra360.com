@@ -1,4 +1,5 @@
 import { AgentPrompts } from "@/components/agent-prompts";
+import { Coffee } from "@/components/coffee";
 import { Footer } from "@/components/footer";
 import { Hero } from "@/components/hero";
 import { Install } from "@/components/install";
@@ -14,6 +15,7 @@ export default function Home() {
         <AgentPrompts />
         <QuietFeatures />
         <Install />
+        <Coffee />
       </main>
       <Footer />
     </div>
